@@ -126,7 +126,39 @@ input[type=range]{accent-color:var(--safety);width:96px}
 @media (min-width:761px){ summary{display:none} }
 @media (prefers-reduced-motion:reduce){ .band{transition:none} }
 </style>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>
+/* ramda.io: Vercel Web Analytics の設定(全ページ共通)
+   - ?internal=1 でこの端末に印(localStorage 'ramda-internal'='1')を立て、?internal=0 で消す。印のある端末の訪問は送らない。
+   - ?ref=<x> が付いた訪問は、utm_source=<x> も付けて送る(Hobby の Analytics で数えられるのは utm_* だけのため)。 */
+(function () {
+  var K = 'ramda-internal';
+  try {
+    var u = new URL(location.href), q = u.searchParams.get('internal');
+    if (q === '1') localStorage.setItem(K, '1');
+    else if (q === '0') localStorage.removeItem(K);
+    if (q !== null) { u.searchParams.delete('internal'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
+  } catch (e) {}
+  var internal = function () { try { return localStorage.getItem(K) === '1'; } catch (e) { return false; } };
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', function (ev) {
+    if (internal()) return null;
+    try {
+      var x = new URL(ev.url), r = x.searchParams.get('ref');
+      if (r && !x.searchParams.get('utm_source')) { x.searchParams.set('utm_source', r); ev.url = x.href; }
+    } catch (e) {}
+    return ev;
+  });
+  if (internal()) {
+    var show = function () {
+      if (document.getElementById('ramda-internal-badge')) return;
+      var d = document.createElement('div'); d.id = 'ramda-internal-badge'; d.textContent = 'この端末は数えない設定';
+      d.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;font:12px/1.4 system-ui,sans-serif;background:rgba(0,0,0,.72);color:#fff;padding:3px 8px;border-radius:6px;pointer-events:none';
+      document.body.appendChild(d);
+    };
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }
+})();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
