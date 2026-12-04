@@ -44,6 +44,11 @@ input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:0;backgr
 #note{grid-column:1/-1;font-size:10px;text-align:right;color:#7c8dab;padding:0 2px 3px}
 @media (orientation:landscape){#app{flex-direction:row}#panel{width:290px;align-content:end;padding:8px}#panel button{font-size:12px}}
 </style>
+<style>
+/* ramda.io: 解説動画へのリンク(埋め込みはしない。外部の読み込みを入れないため) */
+#vid{grid-column:1/-1;justify-self:end;font-size:11px;line-height:1.3;color:#a9b8d3;padding:0 2px 4px;text-decoration:underline;text-underline-offset:2px;-webkit-user-select:none;user-select:none}
+#vid:active,#vid:hover{color:var(--lit)}
+</style>
 </head>
 <body>
 <div id="app">
@@ -58,6 +63,7 @@ input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:0;backgr
   <button id="erase" aria-pressed="false">消す</button><button id="clear">全部消す</button>
   <label id="wind"><svg viewBox="0 0 24 20"><path d="M3 10h14"/></svg><input id="w" type="range" min="0" max="100" value="45" aria-label="風の強さ"><svg viewBox="0 0 24 20"><path d="M2 5h16M6 10h16M2 15h16"/></svg></label>
   <div id="note">Claude(AI)が作った平面の計算。本物の空力の助言ではない</div>
+  <a id="vid" href="https://youtu.be/nuuogUbn14o" target="_blank" rel="noopener">▶ 動画: AIが作る流体シミュレーション</a>
  </div>
 </div>
 <script>

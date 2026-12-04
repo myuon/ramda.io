@@ -10,6 +10,7 @@ export const staticWorks: Item[] = [
       "指で形を描くと、そのまわりを風が流れて渦ができる。ブラウザで動く平面の風洞シミュレーション。Claude(AI)が作った。",
     publishedAt: "2026-12-04",
     image: "/works/wind-tunnel/thumbnail.jpg",
+    hasVideo: true,
   },
   {
     id: "works/qr-repair",
