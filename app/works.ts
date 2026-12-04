@@ -3,6 +3,15 @@ import type { Item } from "./notion";
 // Notion を経由せず、このリポジトリの public/works/ に置いた作品
 export const staticWorks: Item[] = [
   {
+    id: "works/wind-tunnel",
+    title: "指で描ける風洞",
+    link: "/works/wind-tunnel",
+    summary:
+      "指で形を描くと、そのまわりを風が流れて渦ができる。ブラウザで動く平面の風洞シミュレーション。Claude(AI)が作った。",
+    publishedAt: "2026-12-04",
+    image: "/works/wind-tunnel/thumbnail.jpg",
+  },
+  {
     id: "works/qr-repair",
     title: "QR コードは破れても読めるのはなぜ？",
     link: "/works/qr-repair",
