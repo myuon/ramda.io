@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 担当セッションの受信箱(セッション間の連絡。公開しない)
+/.claude/inbox.md
